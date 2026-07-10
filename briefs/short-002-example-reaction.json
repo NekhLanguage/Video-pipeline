@@ -1,0 +1,9 @@
+{
+  "family": "overlay",
+  "template": "reaction",
+  "accent": "violet",
+  "spokenCueDurationSec": 8,
+  "spokenScriptRef": "Video #29 transcript, line 63",
+  "overlayText": "Fluency isn't magic. It's reps.",
+  "note": "Example brief. Reaction template: single strong line centred, spring scale-in, coloured glow underneath."
+}

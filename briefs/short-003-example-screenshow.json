@@ -1,0 +1,24 @@
+{
+  "family": "screenshow",
+  "template": "screen-highlight",
+  "footage": "raw/app-session-042.mp4",
+  "clipStart": "1.5s",
+  "clipEnd": "14.0s",
+  "highlightRegion": "top-right",
+  "captions": [
+    {
+      "text": "Tap any word to hear it.",
+      "appearAt": "0.5s",
+      "disappearAt": "3.0s",
+      "accent": "cyan"
+    },
+    {
+      "text": "Yes, even the tricky ones.",
+      "appearAt": "6.0s",
+      "disappearAt": "9.0s",
+      "accent": "rose"
+    }
+  ],
+  "spokenScriptRef": "Silent-with-captions (pending Nekh decision — see scaffold PR).",
+  "note": "Example brief. footage path is gitignored — Nekh stores raw/ locally. Caption times are seconds from the start of the clip window."
+}

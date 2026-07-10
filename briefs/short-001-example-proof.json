@@ -1,0 +1,13 @@
+{
+  "family": "overlay",
+  "template": "proof",
+  "accent": "cyan",
+  "spokenCueDurationSec": 22,
+  "spokenScriptRef": "Video #28 transcript, lines 44-61",
+  "overlayLines": [
+    "3 minutes a day.",
+    "One sentence at a time.",
+    "Zero flashcards."
+  ],
+  "note": "Example brief. 2-4 short lines, each <=60 chars. Renders as bullet-style list with staggered fade-in."
+}

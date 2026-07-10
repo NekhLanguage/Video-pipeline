@@ -1,0 +1,9 @@
+{
+  "family": "overlay",
+  "template": "hook",
+  "accent": "rose",
+  "spokenCueDurationSec": 12,
+  "spokenScriptRef": "Video #27 transcript, lines 14-22",
+  "overlayText": "Most people quit language apps in week three.",
+  "note": "Example brief. On-screen text is punchier than the spoken hook; it lands the visual point while Nekh reads the fuller line."
+}
