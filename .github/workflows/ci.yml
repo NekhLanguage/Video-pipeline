@@ -1,0 +1,45 @@
+name: hyperframes check
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install project dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-audit --no-fund
+          fi
+
+      - name: Verify GSAP is vendored locally
+        run: |
+          test -f vendor/gsap.min.js
+          # Fail the build if index.html loads GSAP from a CDN instead of the local vendor copy.
+          if grep -E 'src="https?://[^"]*gsap' index.html; then
+            echo "index.html loads GSAP from a CDN. Vendor it into vendor/gsap.min.js instead — see README trap #1." >&2
+            exit 1
+          fi
+
+      - name: hyperframes check
+        # Errors block the merge; warnings (e.g. "timeline_track_too_dense") are
+        # stylistic and print through without failing. Add --strict later if we
+        # decide to enforce style too.
+        run: npx --yes hyperframes@0.7.82 check

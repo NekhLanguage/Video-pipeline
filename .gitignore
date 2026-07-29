@@ -1,0 +1,12 @@
+node_modules/
+out/
+raw/
+snapshots/
+*.mp4
+*.mov
+*.webm
+!vendor/**/*.mp4
+.DS_Store
+.hyperframes-cache/
+.env
+.env.local

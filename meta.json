@@ -1,0 +1,9 @@
+{
+  "id": "language-blueprint-vertical-12s",
+  "name": "Language Blueprint — 12s vertical template",
+  "composition": "main",
+  "width": 1080,
+  "height": 1920,
+  "duration": 12,
+  "fps": 30
+}

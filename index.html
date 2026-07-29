@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Nekh's Language Blueprint — 12s vertical template</title>
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+        font-family: "Outfit", "Inter", system-ui, sans-serif;
+        color: #ffffff;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background:
+          linear-gradient(160deg, #7a2c7d 0%, #4a144c 100%);
+        overflow: hidden;
+      }
+      #root::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+        background-size: 64px 64px;
+        pointer-events: none;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px;
+        text-align: center;
+      }
+      .kicker {
+        font-size: 36px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #ffd166;
+        margin-bottom: 32px;
+        font-weight: 600;
+      }
+      .headline {
+        font-size: 96px;
+        line-height: 1.05;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .headline.gradient {
+        background: linear-gradient(90deg, #c084fc 0%, #fb7185 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .card {
+        background: rgba(255,255,255,0.07);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 24px;
+        padding: 64px 56px;
+        max-width: 880px;
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+      }
+      .card.strong {
+        background: rgba(255,255,255,0.10);
+        border-color: rgba(255,255,255,0.25);
+      }
+      .stat {
+        font-size: 200px;
+        font-weight: 800;
+        line-height: 0.95;
+        background: linear-gradient(90deg, #c084fc 0%, #fb7185 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .stat-label {
+        font-size: 40px;
+        font-weight: 500;
+        color: rgba(255,255,255,0.85);
+        margin-top: 16px;
+      }
+      .progress-track {
+        position: relative;
+        width: 720px;
+        height: 24px;
+        border-radius: 999px;
+        background: rgba(0,0,0,0.35);
+        overflow: hidden;
+        margin-top: 48px;
+      }
+      .progress-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        border-radius: 999px;
+        background: linear-gradient(90deg, #c084fc 0%, #fb7185 100%);
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 56px;
+        border-radius: 999px;
+        font-size: 44px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(135deg, #a855f7 0%, #f43f5e 100%);
+        box-shadow: 0 24px 60px rgba(244,63,94,0.35);
+        margin-top: 48px;
+      }
+      .brand {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 96px;
+        text-align: center;
+        font-size: 32px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: rgba(255,255,255,0.75);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="scene-1" class="scene clip" data-start="0" data-duration="3" data-track-index="0">
+        <div class="kicker">Nekh's Language Blueprint</div>
+        <div class="headline">Fluency<br/>in <span class="gradient">15 languages</span></div>
+      </div>
+
+      <div id="scene-2" class="scene clip" data-start="3" data-duration="3" data-track-index="0">
+        <div class="card">
+          <div class="stat">250</div>
+          <div class="stat-label">high-frequency words<br/>to comprehension</div>
+        </div>
+      </div>
+
+      <div id="scene-3" class="scene clip" data-start="6" data-duration="3" data-track-index="0">
+        <div class="kicker">The 4-step method</div>
+        <div class="headline">Stop studying.<br/>Start <span class="gradient">consuming.</span></div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="scene-4" class="scene clip" data-start="9" data-duration="3" data-track-index="0">
+        <div class="card strong">
+          <div class="headline gradient">Try it free</div>
+          <div class="cta">The 200-Word Base</div>
+        </div>
+        <div class="brand">nekhslanguageblueprint.com</div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // ─── Scene 1 (0 → 3s) — kicker + headline entrance
+      tl.set("#scene-1", { opacity: 1 }, 0);
+      tl.fromTo("#scene-1 .kicker",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.2);
+      tl.fromTo("#scene-1 .headline",
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.5);
+
+      // Transition Scene 1 → Scene 2 at t=3
+      tl.set("#scene-1", { opacity: 0 }, 3);
+      tl.set("#scene-2", { opacity: 1 }, 3);
+
+      // ─── Scene 2 (3 → 6s) — stat card
+      tl.fromTo("#scene-2 .card",
+        { opacity: 0, scale: 0.9 },
+        { opacity: 1, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 3.1);
+
+      // Transition Scene 2 → Scene 3 at t=6
+      tl.set("#scene-2", { opacity: 0 }, 6);
+      tl.set("#scene-3", { opacity: 1 }, 6);
+
+      // ─── Scene 3 (6 → 9s) — method + progress bar
+      tl.fromTo("#scene-3 .kicker",
+        { opacity: 0, y: 40 },
+        { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.1);
+      tl.fromTo("#scene-3 .headline",
+        { opacity: 0, y: 60 },
+        { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 6.3);
+      // Progress fill animates via scaleX (never width — invisible in preview, broken in render)
+      tl.fromTo("#progress-fill",
+        { opacity: 1, scaleX: 0 },
+        { opacity: 1, scaleX: 1, duration: 1.6, ease: "power2.inOut" }, 6.8);
+
+      // Transition Scene 3 → Scene 4 at t=9
+      tl.set("#scene-3", { opacity: 0 }, 9);
+      tl.set("#scene-4", { opacity: 1 }, 9);
+
+      // ─── Scene 4 (9 → 12s) — CTA
+      tl.fromTo("#scene-4 .card",
+        { opacity: 0, scale: 0.92, y: 40 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.7, ease: "back.out(1.4)" }, 9.1);
+      tl.fromTo("#scene-4 .brand",
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 9.6);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
